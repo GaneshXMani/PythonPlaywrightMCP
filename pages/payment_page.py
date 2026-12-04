@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Locator, Page
 
 
 class PaymentPage:
@@ -15,7 +15,7 @@ class PaymentPage:
         heading.wait_for(state="visible")
         return heading.is_visible()
 
-    def required_fields(self) -> dict[str, object]:
+    def required_fields(self) -> dict[str, Locator]:
         return {
             "Name on Card": self.name_on_card,
             "Card Number": self.card_number,

@@ -43,6 +43,9 @@ class CheckoutPage:
     def get_total_amount(self) -> int:
         return self._amount(self.total_amount.inner_text())
 
+    def is_place_order_available(self) -> bool:
+        return self.place_order_button.is_visible() and self.place_order_button.is_enabled()
+
     def open_payment_page(self) -> None:
         self.place_order_button.click()
         self.page.wait_for_url("**/payment", wait_until="domcontentloaded")

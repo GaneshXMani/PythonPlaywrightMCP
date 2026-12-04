@@ -11,7 +11,9 @@ class LoginPage:
         self.error_message = self.login_form.locator("p")
 
     def is_displayed(self) -> bool:
-        return self.page.get_by_role("heading", name="Login to your account").is_visible()
+        heading = self.page.get_by_role("heading", name="Login to your account")
+        heading.wait_for(state="visible")
+        return heading.is_visible()
 
     def login(self, email: str, password: str) -> None:
         self.email_input.fill(email)
@@ -31,3 +33,7 @@ class LoginPage:
 
     def get_error_message(self) -> str:
         return self.error_message.inner_text().strip() if self.error_message.count() else ""
+
+    def wait_for_error(self, timeout: int = 10_000) -> str:
+        self.error_message.wait_for(state="visible", timeout=timeout)
+        return self.get_error_message()

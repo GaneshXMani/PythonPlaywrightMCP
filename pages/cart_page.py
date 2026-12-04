@@ -18,10 +18,9 @@ class CartPage:
         self.page.goto(f"{BASE_URL}/view_cart", wait_until="domcontentloaded")
 
     def is_displayed(self) -> bool:
-        return (
-            self.page.url.endswith("/view_cart")
-            and self.page.get_by_text("Shopping Cart", exact=True).is_visible()
-        )
+        heading = self.page.get_by_text("Shopping Cart", exact=False)
+        heading.wait_for(state="visible")
+        return self.page.url.endswith("/view_cart") and heading.is_visible()
 
     def get_product_ids(self) -> set[str]:
         return set(
@@ -59,3 +58,16 @@ class CartPage:
 
     def proceed_to_checkout(self) -> None:
         self.proceed_to_checkout_button.click()
+
+    def remove_product(self, product_id: str) -> None:
+        row = self.page.locator(f"#product-{product_id}")
+        row.locator(".cart_delete a").click()
+        row.wait_for(state="detached")
+
+    def is_empty(self) -> bool:
+        empty_message = self.page.get_by_text(
+            "Cart is empty! Click here to buy products.",
+            exact=False,
+        )
+        empty_message.wait_for(state="visible")
+        return empty_message.is_visible()
