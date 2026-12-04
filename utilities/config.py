@@ -1,0 +1,7 @@
+import os
+
+BASE_URL = os.getenv("AUTOMATION_EXERCISE_BASE_URL", "https://www.automationexercise.com")
+LOGIN_EMAIL = os.getenv("AUTOMATION_EXERCISE_EMAIL", "")
+LOGIN_PASSWORD = os.getenv("AUTOMATION_EXERCISE_PASSWORD", "")
+EXPECTED_USERNAME = os.getenv("AUTOMATION_EXERCISE_USERNAME", "")
+DEFAULT_TIMEOUT_MS = int(os.getenv("PLAYWRIGHT_TIMEOUT_MS", "15000"))
